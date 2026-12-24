@@ -21,7 +21,7 @@
                   } ]
    } %>
 <% sections.each do |step, rows| %>
-  <section class="card" aria-labelledby="section_<%= step %>">
+  <section class="panel" aria-labelledby="section_<%= step %>">
     <div class="section-head">
       <h2 id="section_<%= step %>"><%= t("proposals.sections.#{step}") %></h2>
       <% if editable %>

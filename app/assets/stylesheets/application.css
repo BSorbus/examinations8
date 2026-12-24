@@ -152,6 +152,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border: 1px solid var(--field-border); border-radius: var(--bs-border-radius-sm, 0.25rem); background: var(--surface); color: var(--accent); cursor: pointer;
 }
 .date-field__button:hover { background: var(--surface-accent); }
+/* Ukryte pole type="date" – służy tylko do wywołania natywnego kalendarza; picker kotwiczy się przy przycisku. */
 .date-field__native { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 /* Przycisk kalendarza przylega do pola (jak dawne input-group) – tylko gdy kalendarz jest aktywny (JS pokazuje przycisk). */
 .date-field--grouped .form-control { border: 1px solid var(--field-border); border-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
@@ -293,9 +294,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .user-nav form { margin: 0; }
 
 .page { max-width: 1160px; margin: -24px auto 0; padding: 0 24px 48px; display: flex; flex-direction: column; gap: 24px; }
-.card { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 28px; }
-.card > h2 { font-size: 1.25rem; color: var(--accent); margin: 0 0 16px; }
-.card-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: start; }
+/* Karta treści – własna nazwa (nie .card): komponent .card Bootstrapa dokłada ramkę 1 px i układ flex. */
+.panel { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 28px; }
+.panel > h2 { font-size: 1.25rem; color: var(--accent); margin: 0 0 16px; }
+.panel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px; align-items: start; }
 .note { background: var(--surface-muted); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 16px; font-size: 0.95rem; }
 .note p:last-child, .note ul:last-child { margin-bottom: 0; }
 /* Rozwijana podpowiedź pod polem (jak „Jak wpisać znaki narodowe…” w confirmation8). */
@@ -377,7 +379,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .proposal-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
 .proposal-item { border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 .proposal-item h3 { font-size: 1rem; margin: 0; }
-.status { align-self: flex-start; border-radius: 999px; padding: 3px 12px; font-weight: 600; font-size: 0.8125rem; background: var(--surface-accent); color: var(--ink-soft); }
+.status { align-self: flex-start; width: fit-content; border-radius: 999px; padding: 3px 12px; font-weight: 600; font-size: 0.8125rem; background: var(--surface-accent); color: var(--ink-soft); }
 .status--ok { background: var(--ok-bg); color: var(--ok-dark); }
 .status--bad { background: var(--bad-bg); color: var(--bad-dark); }
 .status--warn { background: var(--warn-bg); color: var(--warn); }
@@ -388,12 +390,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .testportal-frame { width: 100%; min-height: 720px; border: 1px solid var(--line); border-radius: 8px; }
 
 @media (max-width: 991.98px) {
-  .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel-grid { grid-template-columns: minmax(0, 1fr); }
   .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767.98px) {
   .page { padding: 0 12px 32px; margin-top: -18px; }
-  .card { padding: 18px 16px; }
+  .panel { padding: 18px 16px; }
   .steps-list { grid-template-columns: minmax(0, 1fr); }
   .wizard-progress { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .wizard-progress li span { display: none; }
@@ -425,6 +427,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 :root[data-theme="contrast"] .brand__name { color: #FFFF00; }
 :root[data-theme="contrast"] .btn-primary { --bs-btn-color: #000000; --bs-btn-hover-color: #000000; --bs-btn-active-color: #000000; }
 :root[data-theme="contrast"] .btn-outline-primary { --bs-btn-hover-color: #000000; }
+:root[data-theme="contrast"] :is(.lang-switch__link.is-current, .theme-switch__button[data-theme-value="contrast"]) { color: #000000; }
+:root[data-theme="contrast"] :is(.search-card, .result-card, .info-card, .content-page, .national-chars) { border: 2px solid #FFFFFF; }
 :root[data-theme="contrast"] .btn-warning {
   --bs-btn-color: #FFFF00; --bs-btn-bg: #000000; --bs-btn-border-color: #FFFF00;
   --bs-btn-hover-color: #000000; --bs-btn-hover-bg: #FFFF00; --bs-btn-hover-border-color: #FFFF00;
@@ -433,15 +437,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 :root[data-theme="contrast"] :is(.hero, .site-footer) { background: #000000; color: #FFFFFF; }
-:root[data-theme="contrast"] .hero { border-bottom: 2px solid #FFFFFF; }
+/* Linie nagłówka i stopki białe jak pozostałe obramowania. Pas tytułowy bez dolnej linii – karty nachodzą na niego
+   i mają własne ramki, a linia przechodziłaby za nimi (widoczna w szczelinach po bokach). */
+:root[data-theme="contrast"] :is(.site-header, .site-footer) { border-color: #FFFFFF; }
 :root[data-theme="contrast"] :is(.hero__lead, .site-footer__brand, .site-footer__heading) { color: #FFFFFF; }
-
+:root[data-theme="contrast"] :is(.hero__qr, .site-footer a) { color: #FFFF00; }
 :root[data-theme="contrast"] :is(.site-footer__section, .site-footer__copy) { border-color: #FFFFFF !important; }
 
 :root[data-theme="contrast"] .form-control, :root[data-theme="contrast"] .form-select { background-color: #000000; color: #FFFFFF; }
 :root[data-theme="contrast"] .required { color: #FFFF00; }
 
-:root[data-theme="contrast"] :is(.card, .note, .session, .proposal-item, .combobox__list, .help-details, .confirm-box) { border: 2px solid #FFFFFF; }
+:root[data-theme="contrast"] :is(.panel, .note, .session, .proposal-item, .combobox__list, .help-details, .confirm-box) { border: 2px solid #FFFFFF; }
 :root[data-theme="contrast"] .session:has(input:checked) { border-color: #FFFF00; }
 :root[data-theme="contrast"] :is(.status, .badge-online) { border: 2px solid currentColor; background: #000000; color: #FFFFFF; }
 :root[data-theme="contrast"] .wizard-progress .is-current { color: #FFFF00; border-color: #FFFF00; }

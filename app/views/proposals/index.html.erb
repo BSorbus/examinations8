@@ -9,7 +9,7 @@
   <%= render "shared/flash" %>
 
   <% if @drafts.any? %>
-    <section class="card" aria-labelledby="drafts_heading">
+    <section class="panel" aria-labelledby="drafts_heading">
       <h2 id="drafts_heading"><%= t(".drafts") %></h2>
       <p class="field__hint"><%= t(".drafts_note") %></p>
       <ul class="proposal-list">
@@ -33,7 +33,7 @@
     </section>
   <% end %>
 
-  <section class="card" aria-labelledby="proposals_heading">
+  <section class="panel" aria-labelledby="proposals_heading">
     <div class="section-head">
       <h2 id="proposals_heading"><%= t(".title") %></h2>
       <% if policy(Proposal).create? %>

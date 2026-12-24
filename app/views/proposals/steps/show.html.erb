@@ -9,7 +9,7 @@
 </section>
 
 <div class="page">
-  <div class="card">
+  <div class="panel">
     <ol class="wizard-progress" aria-label="<%= t("proposals.wizard.progress_label") %>">
       <% Proposal::FORM_STEPS.each_with_index do |step, index| %>
         <li class="<%= index == current ? "is-current" : ("is-done" if index < reachable) %>" <%= "aria-current=step" if index == current %>>

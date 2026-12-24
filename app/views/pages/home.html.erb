@@ -7,8 +7,8 @@
 
 <div class="page">
   <%= render "shared/flash" %>
-  <div class="card-grid">
-    <div class="card">
+  <div class="panel-grid">
+    <div class="panel">
       <%# Treść jak w poprzedniej wersji (static_pages/_info). %>
       <p>Program <strong>„UKE Egzaminy”</strong> umożliwia zapisanie się na egzamin na świadectwo operatora urządzeń radiowych w służbie amatorskiej oraz morskiej i żeglugi śródlądowej (LRC, SRC, IWC, VHF)</p>
       <p>Aby zapisać się na egzamin musisz posiadać w UKE swoje konto. Jeśli nie masz konta, utwórz je.
@@ -27,7 +27,7 @@
       </div>
     </div>
 
-    <aside class="card" aria-labelledby="steps_heading">
+    <aside class="panel" aria-labelledby="steps_heading">
       <h2 id="steps_heading"><%= t("pages.home.steps_label") %></h2>
       <ol class="steps-list" style="grid-template-columns: minmax(0, 1fr);">
         <% 3.times do |i| %>

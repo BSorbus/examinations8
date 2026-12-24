@@ -7,11 +7,11 @@
 </section>
 
 <div class="page" data-controller="testportal" data-testportal-next-test-value="<%= t(".next_test") %>" data-testportal-all-done-value="<%= t(".all_done") %>">
-  <div class="card">
+  <div class="panel">
     <div class="note"><%= sanitize t(".info_html"), tags: %w[p] %></div>
   </div>
 
-  <section class="card" aria-labelledby="grades_heading">
+  <section class="panel" aria-labelledby="grades_heading">
     <h2 id="grades_heading"><%= t(".title_grades") %></h2>
     <p class="flash flash--notice" role="status" tabindex="-1" data-testportal-target="message"></p>
     <div class="actions">

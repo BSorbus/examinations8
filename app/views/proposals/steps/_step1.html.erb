@@ -93,7 +93,9 @@
                 <%= f.radio_button :exam_id, exam["id"], checked: proposal.exam_id == exam["id"], aria: { describedby: "exam_id_hint" } %>
                 <span>
                   <span class="session__date"><%= exam["date_exam"] %></span>
-                  <% if exam["online"] %> <span class="badge-online"><%= t("proposals.wizard.step1.online") %></span><% end %><br>
+                  <%# Plakietka „online” przy sesji online – wyłączona na życzenie klienta (2026-12-31). Aby przywrócić, usuń „#”
+                      ze wszystkich czterech znaczników w linii poniżej (ten sam HTML co wcześniej: <span class="badge-online">online</span>). %>
+                  <%# if exam["online"] %><%#= " " %><%#= tag.span(t("proposals.wizard.step1.online"), class: "badge-online") %><%# end %><br>
                   <span><%= [ exam["place_exam"], exam["info"] ].compact_blank.join(", ") %></span><br>
                   <span class="session__meta"><%= [ exam["number"], (exam["province_name"] unless exam["online"]) ].compact_blank.join(" · ") %></span>
                 </span>

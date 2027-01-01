@@ -19,7 +19,7 @@ gem "pundit", "~> 2.4"
 gem "bcrypt", "~> 3.1"
 
 # Kraj obywatelstwa (kody ISO jak w poprzedniej wersji)
-gem "country_select", "~> 11.0"
+gem "country_select", "~> 12.0"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
